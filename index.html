@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Island Hopper — Q400 Flight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="loading">
+    <div class="loader-plane">✈</div>
+    <h1>ISLAND HOPPER</h1>
+    <p>Preparing your Q400…</p>
+  </div>
+
+  <header class="topbar glass">
+    <div class="brand"><span class="brand-mark">IH</span><div><strong>ISLAND HOPPER</strong><small>Q400 · FREE FLIGHT</small></div></div>
+    <div class="destination"><small>NEAREST AIRPORT</small><strong id="airport-name">PORT AZURE</strong><span id="airport-distance">— NM</span></div>
+    <button id="reset-btn" title="Reset flight">↻ RESET</button>
+  </header>
+
+  <aside class="telemetry glass">
+    <div class="instrument"><span>AIRSPEED</span><strong id="speed">000</strong><small>KTS</small></div>
+    <div class="divider"></div>
+    <div class="instrument"><span>ALTITUDE</span><strong id="altitude">0000</strong><small>FT</small></div>
+    <div class="divider"></div>
+    <div class="instrument"><span>HEADING</span><strong id="heading">000°</strong><small id="direction">N</small></div>
+  </aside>
+
+  <div class="attitude glass">
+    <div class="horizon"><div id="horizon-sky"></div><div class="plane-symbol">—◆—</div></div>
+    <small>ATTITUDE</small>
+  </div>
+
+  <div class="controls glass">
+    <div class="control-title"><span>FLIGHT CONTROLS</span><button id="help-toggle">×</button></div>
+    <div class="key-row"><kbd>W</kbd><span><b>NOSE DOWN</b><small>Descend</small></span></div>
+    <div class="key-row"><kbd>S</kbd><span><b>NOSE UP</b><small>Climb</small></span></div>
+    <div class="key-row split"><div><kbd>A</kbd><span><b>BANK LEFT</b></span></div><div><kbd>D</kbd><span><b>BANK RIGHT</b></span></div></div>
+    <div class="key-row"><kbd>⇧</kbd><span><b>THROTTLE UP</b><small>⇩ throttle down</small></span></div>
+    <div class="key-row"><kbd>C</kbd><span><b>CAMERA</b><small>Change view</small></span></div>
+    <div class="key-row"><kbd>G</kbd><span><b>LANDING GEAR</b><small>Deploy / retract</small></span></div>
+    <div class="key-row split"><div><kbd>Q</kbd><span><b>GROUND RIGHT</b></span></div><div><kbd>E</kbd><span><b>GROUND LEFT</b></span></div></div>
+    <div class="key-row"><kbd>SPACE</kbd><span><b>BRAKES</b><small>Hold to stop</small></span></div>
+    <div class="key-row"><span class="mouse-icon">●</span><span><b>LOOK AROUND</b><small>Hold left click + drag</small></span></div>
+  </div>
+
+  <div class="minimap glass">
+    <canvas id="map" width="190" height="190"></canvas>
+    <div class="map-label">NAVIGATION</div>
+  </div>
+
+  <div id="message">Welcome aboard. Free flight enabled.</div>
+  <div class="footer-note">WORLD SCALE 1:30 · FLIGHT MODEL: CASUAL</div>
+
+  <script type="importmap">
+  {"imports":{"three":"https://unpkg.com/three@0.166.1/build/three.module.js"}}
+  </script>
+  <script type="module" src="game.js?v=20260824-trianglegear32"></script>
+</body>
+</html>
